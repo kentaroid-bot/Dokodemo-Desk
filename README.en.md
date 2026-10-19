@@ -202,3 +202,7 @@ Report bugs and suggestions in [Issues](https://github.com/kentaroid-bot/Dokodem
 ## License
 
 The code, documentation, and templates are provided under the [MIT License](LICENSE). Generated workspaces include the same license notice. This does not automatically apply the license to the purposes, work records, or other content you create yourself.
+
+## Workspace identity
+
+Each newly generated workspace receives a UUIDv4 in `workspace/identity.json`. Keep it when resuming, moving or restoring the same workspace. Explicit forks and transfers can issue a new ID while preserving lineage. IDs do not grant access or authenticate a desk. See the [identity workflow (Japanese)](template/workspace/agents/workflows/desk-identity.md).

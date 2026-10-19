@@ -56,3 +56,5 @@ python3 -B console/server.py
 - **手元で保存**：[ZIPで保存・復元](workspace/recovery/README.md)。外部へ送らず、別の場所へ戻せます。
 
 このv0.2の画面は読むためのものです。案内ボタンは手順を開き、AIを起動・通知しません。専用チャット、常駐、定期実行、使用量集計は未接続。名簿は担当の定義で、実行中の人数ではありません。
+
+仕事場の識別には[デスクID](workspace/agents/workflows/desk-identity.md)を使います。別の端末で続けるときも同じIDを保持します。

@@ -1,11 +1,15 @@
 #!/usr/bin/env python3
 """Create a standalone workspace without replacing any existing destination."""
 import argparse
+import importlib.util
 import json
 import shutil
 from pathlib import Path
 
 TEMPLATE = Path(__file__).resolve().parent / 'template'
+_spec = importlib.util.spec_from_file_location('desk_identity', TEMPLATE / 'workspace/identity/manage.py')
+identity = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(identity)
 DEMO_FILES = (
     'workspace/agents/roles/purpose-partner.md',
     'workspace/agents/desks/quotation.md',
@@ -23,6 +27,8 @@ def create(destination, name='小さな制作室', blank=False):
     dest = Path(destination).expanduser().absolute()
     if dest.exists() or dest.is_symlink():
         raise FileExistsError('保存先が既にあります。新しいフォルダ名を指定してください。')
+    if (TEMPLATE / 'workspace/identity.json').exists():
+        raise ValueError('配布雛形に実IDが含まれています。生成を中止しました。')
     for path in TEMPLATE.rglob('*'):
         if path.is_symlink():
             raise ValueError('雛形にリンクが含まれています。展開を中止しました。')
@@ -41,6 +47,7 @@ def create(destination, name='小さな制作室', blank=False):
         (dest / 'workspace/catalog.json').write_text('{"projects": []}\n', encoding='utf-8')
         for relative in ('workspace/operations/jobs/example-quotation', 'projects/example-studio'):
             (dest / relative).rmdir()
+    identity.init(dest / 'workspace', name)
     return dest
 
 

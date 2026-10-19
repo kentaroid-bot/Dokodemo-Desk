@@ -6,3 +6,5 @@ __pycache__/
 workspace/runtime/*
 !workspace/runtime/README.md
 *.zip
+workspace/.identity.lock/
+workspace/.identity-*.tmp
