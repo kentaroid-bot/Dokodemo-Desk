@@ -12,7 +12,7 @@ import zipfile
 BASE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(BASE))
 sys.path.insert(0, str(BASE / 'template/console'))
-from create_workspace import create
+from create_workspace import create, identity
 from server import Workspace
 
 spec = importlib.util.spec_from_file_location('recovery', BASE / 'template/workspace/recovery/manage.py')
@@ -218,6 +218,9 @@ class StarterTests(unittest.TestCase):
     def test_no_live_identifiers_or_personal_paths(self):
         for path in self.root.rglob('*'):
             if not path.is_file():continue
+            if path.relative_to(self.root).as_posix() == 'workspace/identity.json':
+                identity.validate(json.loads(path.read_text()))
+                continue  # Generated locally for this fixture, never baked into template.
             text=path.read_text()
             self.assertNotRegex(text,r'/Users/|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}')
             # Public distribution link, not a workspace account or private identifier.

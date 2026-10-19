@@ -178,6 +178,10 @@ python3 -B console/server.py
 | [検証記録](VALIDATION.md) | 公開版の技術確認と、MVPでの試用・未確認範囲 |
 | [変更履歴](CHANGELOG.md) | 保存版・設計・実装を分けた記録 |
 
+## 仕事場の固有ID
+
+生成時に、その仕事場専用のUUIDv4を `workspace/identity.json` へ保存します。再開・移転・復元では同じIDを保持し、独立コピー・移管時の再発行には旧IDとの対応を残します。[発行・保持・引き継ぎ手順](template/workspace/agents/workflows/desk-identity.md)。IDは認証や公開の許可ではなく、鍵やGitHub権限は別に管理します。
+
 ## 開発する方へ
 
 ```text
