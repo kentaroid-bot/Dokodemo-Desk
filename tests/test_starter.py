@@ -229,6 +229,8 @@ class StarterTests(unittest.TestCase):
                 'workspace/agents/workflows/mesh-collaboration.md',
             }:
                 text = text.replace('](https://github.com/kentaroid-bot/dokodemo-mesh)', ']([public-mesh-template])')
+            if path.relative_to(self.root).as_posix() == 'prompts/open-desk.txt':
+                text = text.removeprefix('https://github.com/kentaroid-bot/Dokodemo-Desk ')
             self.assertNotIn('kentaroid',text)
 
 

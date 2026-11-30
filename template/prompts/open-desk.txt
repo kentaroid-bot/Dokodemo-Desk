@@ -1,0 +1,1 @@
+https://github.com/kentaroid-bot/Dokodemo-Desk から本体を取得してREADMEを読み、総えもんとして「どこでもデスク」を案内してください。別の新しいフォルダに私の仕事場を作り、最初の画面を見るところまで手伝ってください。
