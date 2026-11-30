@@ -27,6 +27,22 @@ class PromptCatalogTests(unittest.TestCase):
         links = re.findall(r'\]\(([^)]+\.txt)\)', (self.source / 'README.md').read_text())
         self.assertCountEqual(links, [key + '.txt' for key in expected])
 
+    def test_industries_link_to_the_ordered_team_diagrams(self):
+        catalog = json.loads((self.source / 'catalog.json').read_text())
+        teams, industries, _, _ = catalog['groups']
+        names = {item['id']: item['pattern_name'] for item in teams['items']}
+        readme = (self.source / 'README.md').read_text()
+        for key, label in names.items():
+            self.assertRegex(readme, f'<a id="case-{key}"></a>\n\n\*\*{re.escape(label)}の構造図\*\*\n\n```mermaid')
+        links = 0
+        for item in industries['items']:
+            section = readme.split('### ' + item['title'] + '\n', 1)[1].split('\n### ', 1)[0]
+            expected = [(names[key], key) for key in item['patterns']]
+            self.assertEqual(re.findall(r'\[([^\]]+)\]\(#case-([\w-]+)\)', section), expected)
+            self.assertEqual(len(set(expected)), len(expected))
+            links += len(expected)
+        self.assertEqual(links, 16)
+
     def test_blank_and_practice_desks_include_canonical_files(self):
         with tempfile.TemporaryDirectory() as parent:
             for blank in (True, False):

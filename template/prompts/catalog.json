@@ -32,7 +32,8 @@
               "id": "team-dispatch",
               "label": "ディレクター型の編成プロンプト"
             }
-          ]
+          ],
+          "pattern_name": "ディレクター型"
         },
         {
           "id": "team-direct-sync",
@@ -55,7 +56,8 @@
               "id": "team-direct-sync",
               "label": "現場直通・横連携型の編成プロンプト"
             }
-          ]
+          ],
+          "pattern_name": "現場直通・横連携型"
         },
         {
           "id": "team-quality-gate",
@@ -78,7 +80,8 @@
               "id": "team-quality-gate",
               "label": "品質ゲート型の編成プロンプト"
             }
-          ]
+          ],
+          "pattern_name": "品質ゲート型"
         },
         {
           "id": "team-council",
@@ -101,7 +104,8 @@
               "id": "team-council",
               "label": "作戦会議型の編成プロンプト"
             }
-          ]
+          ],
+          "pattern_name": "作戦会議型"
         }
       ]
     },
@@ -130,6 +134,10 @@
               "id": "biz-software",
               "label": "開発・運営チームの編成プロンプト"
             }
+          ],
+          "patterns": [
+            "team-dispatch",
+            "team-quality-gate"
           ]
         },
         {
@@ -152,6 +160,10 @@
               "id": "biz-agency",
               "label": "制作・広告チームの編成プロンプト"
             }
+          ],
+          "patterns": [
+            "team-quality-gate",
+            "team-dispatch"
           ]
         },
         {
@@ -174,6 +186,9 @@
               "id": "biz-construction",
               "label": "工務店・現場チームの編成プロンプト"
             }
+          ],
+          "patterns": [
+            "team-direct-sync"
           ]
         },
         {
@@ -196,6 +211,10 @@
               "id": "biz-manufacturing",
               "label": "工場・メーカーチームの編成プロンプト"
             }
+          ],
+          "patterns": [
+            "team-quality-gate",
+            "team-direct-sync"
           ]
         },
         {
@@ -218,6 +237,9 @@
               "id": "biz-hospitality",
               "label": "宿泊運営チームの編成プロンプト"
             }
+          ],
+          "patterns": [
+            "team-direct-sync"
           ]
         },
         {
@@ -240,6 +262,10 @@
               "id": "biz-food",
               "label": "飲食・製造直売チームの編成プロンプト"
             }
+          ],
+          "patterns": [
+            "team-direct-sync",
+            "team-council"
           ]
         },
         {
@@ -262,6 +288,9 @@
               "id": "biz-commerce",
               "label": "物販・ECチームの編成プロンプト"
             }
+          ],
+          "patterns": [
+            "team-direct-sync"
           ]
         },
         {
@@ -284,6 +313,10 @@
               "id": "biz-npo",
               "label": "NPO・公益事業チームの編成プロンプト"
             }
+          ],
+          "patterns": [
+            "team-quality-gate",
+            "team-direct-sync"
           ]
         },
         {
@@ -306,6 +339,10 @@
               "id": "biz-municipality",
               "label": "自治体・公共チームの編成プロンプト"
             }
+          ],
+          "patterns": [
+            "team-dispatch",
+            "team-council"
           ]
         },
         {
@@ -328,6 +365,9 @@
               "id": "biz-professional",
               "label": "士業・専門事務所チームの編成プロンプト"
             }
+          ],
+          "patterns": [
+            "team-quality-gate"
           ]
         }
       ]
